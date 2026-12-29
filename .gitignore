@@ -1,0 +1,30 @@
+node_modules/
+.env
+*-firebase-adminsdk-*.json
+.dart_tool/
+.flutter-plugins-dependencies
+chickengoo/
+build/
+
+# Build output & runtime uploads
+Admin/dist/
+Backend/uploads/
+__pycache__/
+
+# Dữ liệu server demo local (emulator, log, URL tunnel)
+.demo-data/
+.data/
+
+# Firebase service account (Admin SDK) — không bao giờ commit
+Backend/new-firebase.json
+Backend/serviceAccountKey.json
+**/*firebase*adminsdk*.json
+
+# Local AI datasets, weights and generated evidence
+/AI_Service/dataset/
+/AI_Service/archive.zip
+/AI_Service/_quarantined_duplicates/
+/AI_Service/models/*.pth
+/AI_Service/models/eval_report.json
+/AI_Service/models/audit_report.json
+/AI_Service/models/audit_report_raw.json

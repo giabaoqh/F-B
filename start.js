@@ -2,7 +2,7 @@
 // GuGuGaGa - bật server trên máy của bạn (Windows / macOS / Linux).
 //   Firestore Emulator (dữ liệu lưu ở .data/)  +  Backend (cổng 5000)  +  Trang quản trị (cổng 5173)
 //   Thêm  --tunnel  để có địa chỉ https công khai (cần cài cloudflared) - dùng cho điện thoại ở mạng khác.
-// Cần: Node.js 20+, Java (JDK) 21+. Xem HUONG_DAN.md.
+// Cần: Node.js 20+, Java (JDK) 21+. Xem docs/guides/HUONG_DAN.md.
 "use strict";
 const { spawn, spawnSync, execSync } = require("child_process");
 const fs = require("fs");
@@ -210,7 +210,7 @@ async function main() {
   checkJava();
   fs.mkdirSync(LOGS, { recursive: true });
   for (const p of [EMU_PORT, API_PORT, ADMIN_PORT]) {
-    if (await portInUse(p)) fail(`Cổng ${p} đang được chương trình khác dùng (có thể server này đã chạy sẵn rồi). Tắt nó đi hoặc đặt cổng khác, xem HUONG_DAN.md mục "Sự cố".`);
+    if (await portInUse(p)) fail(`Cổng ${p} đang được chương trình khác dùng (có thể server này đã chạy sẵn rồi). Tắt nó đi hoặc đặt cổng khác, xem docs/guides/HUONG_DAN.md mục "Sự cố".`);
   }
 
   if (!fs.existsSync(path.join(BACKEND, "node_modules"))) {
@@ -284,7 +284,7 @@ async function main() {
   log("\nĐịa chỉ server để nhập vào app trên điện thoại:");
   if (tunnelUrl) log(`  - Từ Internet (https, dùng cho cả 2 app) : ${tunnelUrl}`);
   for (const ip of lan) log(`  - Cùng mạng Wi-Fi (chỉ app Khách hàng)    : http://${ip}:${API_PORT}`);
-  if (!tunnelUrl && !WANT_TUNNEL) log("  (Muốn dùng từ mạng khác / cho app Tài xế: chạy lại với --tunnel, xem HUONG_DAN.md)");
+  if (!tunnelUrl && !WANT_TUNNEL) log("  (Muốn dùng từ mạng khác / cho app Tài xế: chạy lại với --tunnel, xem docs/guides/HUONG_DAN.md)");
   log("\nTài khoản mẫu (mật khẩu 123456): khách 0912345671 · tài xế 0911111111 · admin 0900000000");
   log("Nhấn Ctrl+C để tắt (dữ liệu được lưu lại).");
   log("========================================================\n");

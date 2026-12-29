@@ -5,12 +5,34 @@
 > Đồ án môn **Quản trị Dự án Phần mềm** (VKU) — GVHD: TS. Nguyễn Thanh Tuấn.  
 > Kế thừa từ Đồ án chuyên ngành 1 theo **Pathway 1** (xem [docs/00_Project_History.md](docs/00_Project_History.md)).
 
-| Thành viên | Vai trò |
-|---|---|
-| Võ Nhật Huy | Project Lead / Scrum Master & QA Lead |
-| Trần Phan Minh Tiến | Technical Lead & System Architect |
-| Nguyễn Bảo Quang Minh | Frontend Engineer (Flutter, React) |
-| Nguyễn Gia Bảo | Backend & AI Engineer (Node.js, PyTorch) |
+| Thành viên | GitHub | Vai trò |
+|---|---|---|
+| Nguyễn Gia Bảo | [@giabaoqh](https://github.com/giabaoqh) | Backend, AI & DevOps (Node.js, PyTorch, Deployment) |
+| Nguyễn Bảo Quang Minh | [@MinhELY1402](https://github.com/MinhELY1402) | Frontend & Mobile (Flutter, React) |
+
+---
+
+## Project Structure
+
+```text
+├── Admin/                # React 19 + Vite 7 Admin Dashboard (:5173)
+├── AI_Service/           # Flask + PyTorch MobileNetV2 30-dish classifier (:8000)
+├── Backend/              # Node.js + Express + Firebase Firestore API (:5000)
+├── gugugaga/             # Flutter Customer App — Android APK & Web (:3001)
+├── gugugaga shipper/     # Flutter Shipper App — Android APK & Web (:3002)
+├── design-system/        # UI/UX design tokens (MASTER.md)
+├── docs/
+│   ├── guides/           # Hướng dẫn chạy & tài khoản demo (TAI_KHOAN_DEMO.md, HUONG_DAN.md)
+│   ├── management/       # Project Charter, WBS
+│   ├── specs/            # SPEC, mô tả chức năng giao diện, thông số AI
+│   └── word/             # Bản Word xuất từ tài liệu Markdown
+├── scripts/              # Script demo, tunnel watchdog & check_health.ps1
+├── tools/                # Công cụ xuất Word & slide
+├── tasks/                # Kế hoạch & checklist tác vụ
+├── start.sh              # Chạy toàn bộ hệ thống 1 lệnh (Linux)
+├── start.js / start.bat  # Chạy demo đa nền tảng / Windows
+└── README.md
+```
 
 ---
 
@@ -234,7 +256,7 @@ There is no hosted Postman public URL published yet. To explore the API in **Pos
 - Run `npm run seed` inside `Backend/` to reset and seed 30 dishes, 5 Da Nang branches, 5 customers, 8 drivers, and 1 admin account.
 
 ### 2. Frontend Demo Accounts & Workflow
-Full list of accounts, phone numbers, branch assignments, and branch addresses is documented in **[TAI_KHOAN_DEMO.md](TAI_KHOAN_DEMO.md)**.
+Full list of accounts, phone numbers, branch assignments, and branch addresses is documented in **[docs/guides/TAI_KHOAN_DEMO.md](docs/guides/TAI_KHOAN_DEMO.md)**.
 
 | Role | Entry | Demo Phone | Password |
 |---|---|---|---|
@@ -284,14 +306,17 @@ For a fixed `https://<machine>.<tailnet>.ts.net` URL instead of ephemeral Cloudf
 
 | Tài liệu | Nội dung |
 |---|---|
-| [TAI_KHOAN_DEMO.md](TAI_KHOAN_DEMO.md) | Tài khoản đăng nhập demo (Admin, Khách, Shipper) & 5 chi nhánh Đà Nẵng |
-| [HUONG_DAN.md](HUONG_DAN.md) | Hướng dẫn chạy server demo nhanh |
+| [docs/guides/TAI_KHOAN_DEMO.md](docs/guides/TAI_KHOAN_DEMO.md) | Tài khoản đăng nhập demo (Admin, Khách, Shipper) & 5 chi nhánh Đà Nẵng |
+| [docs/guides/HUONG_DAN.md](docs/guides/HUONG_DAN.md) | Hướng dẫn chạy server demo nhanh |
+| [docs/specs/SPEC.md](docs/specs/SPEC.md) | Đặc tả kỹ thuật hệ thống |
+| [docs/specs/chuc_nang_giao_dien.md](docs/specs/chuc_nang_giao_dien.md) | Mô tả chức năng các màn hình |
+| [docs/specs/vi_tri_thong_so_ai.md](docs/specs/vi_tri_thong_so_ai.md) | Vị trí cấu hình & thông số AI |
 | [AI_Service/README.md](AI_Service/README.md) | Hướng dẫn kiểm tra dữ liệu và đánh giá AI |
-| [Project-Charter.md](Project-Charter.md) | Điều lệ dự án |
-| [docs/00_Project_History.md](docs/00_Project_History.md) | Lịch sử dự án (ĐACN1 → repo QTDA) |
+| [docs/management/Project-Charter.md](docs/management/Project-Charter.md) | Điều lệ dự án |
+| [docs/management/WBS_Project_Management.md](docs/management/WBS_Project_Management.md), [docs/03](docs/03_WBS_and_WBS_Dictionary.md) | WBS, MoSCoW, RACI, PERT/CPM, Gantt |
+| [docs/00_Project_History.md](docs/00_Project_History.md) | Lịch sử dự án |
 | [docs/01_Final_Technical_Report.md](docs/01_Final_Technical_Report.md) | Báo cáo tổng kết |
 | [docs/02_Project_Management_Plan.md](docs/02_Project_Management_Plan.md) | Kế hoạch quản lý dự án |
-| [WBS_Project_Management.md](WBS_Project_Management.md), [docs/03](docs/03_WBS_and_WBS_Dictionary.md) | WBS, MoSCoW, RACI, PERT/CPM, Gantt |
 | [docs/04](docs/04_Risk_Register_Evolution.md) | Sổ đăng ký rủi ro |
 | [docs/05](docs/05_Sprint_Retrospectives.md) | Biên bản sprint / retro |
 | [docs/06](docs/06_Scope_Change_Control_Record.md) | Kiểm soát thay đổi CR-01 / CR-02 |

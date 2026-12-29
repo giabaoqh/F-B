@@ -1,6 +1,6 @@
 # Danh sách tài khoản demo & chi nhánh GuGuGaGa
 
-> Dữ liệu đang nằm trên **Firestore Emulator local** (không đụng Firestore thật `guga-27d3f`) và đã đồng bộ vào [seed-firestore.js](Backend/seed-firestore.js).  
+> Dữ liệu đang nằm trên **Firestore Emulator local** (không đụng Firestore thật `guga-27d3f`) và đã đồng bộ vào [seed-firestore.js](../../Backend/seed-firestore.js).  
 > Khi tắt `./start.sh` bằng `Ctrl+C`, dữ liệu sẽ được tự động lưu vào `.data/firestore/`.
 
 ---

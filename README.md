@@ -1,308 +1,303 @@
-# GuGuGaGa: Full Stack Food Ordering & Delivery Application Documentation
+# GuGuGaGa — Tài liệu hệ thống đặt món & giao hàng tích hợp AI
 
-**GuGuGaGa** is a multi-platform F&B ordering, delivery dispatch, and management system built with **Flutter** (Customer & Shipper mobile/web apps), **React + Vite** (Admin web dashboard), **Node.js + Express + Firebase Firestore** (backend REST API), and **Flask + PyTorch MobileNetV2 + Gemini AI** (dish recognition, receipt OCR, and AI assistant).
+**GuGuGaGa** là hệ thống đặt món ăn, điều phối giao hàng và quản trị F&B đa nền tảng, xây dựng bằng **Flutter** (app Khách hàng & app Tài xế trên Android/Web), **React + Vite** (trang quản trị Admin Web), **Node.js + Express + Firebase Firestore** (REST API backend), và **Flask + PyTorch MobileNetV2 + Gemini AI** (nhận diện món ăn, quét biên lai, trợ lý AI).
 
-> Đồ án môn **Quản trị Dự án Phần mềm** (VKU) — GVHD: TS. Nguyễn Thanh Tuấn.  
-> Kế thừa từ Đồ án chuyên ngành 1 theo **Pathway 1** (xem [docs/00_Project_History.md](docs/00_Project_History.md)).
+> Đồ án môn **Quản trị Dự án Phần mềm** (VKU) — GVHD: TS. Nguyễn Thanh Tuấn.
 
 | Thành viên | GitHub | Vai trò |
 |---|---|---|
-| Nguyễn Gia Bảo | [@giabaoqh](https://github.com/giabaoqh) | Backend, AI & DevOps (Node.js, PyTorch, Deployment) |
+| Nguyễn Gia Bảo | [@giabaoqh](https://github.com/giabaoqh) | Backend, AI & DevOps (Node.js, PyTorch, triển khai) |
 | Nguyễn Bảo Quang Minh | [@MinhELY1402](https://github.com/MinhELY1402) | Frontend & Mobile (Flutter, React) |
 
 ---
 
-## Project Structure
+## Cấu trúc dự án
 
 ```text
-├── Admin/                # React 19 + Vite 7 Admin Dashboard (:5173)
-├── AI_Service/           # Flask + PyTorch MobileNetV2 30-dish classifier (:8000)
-├── Backend/              # Node.js + Express + Firebase Firestore API (:5000)
-├── gugugaga/             # Flutter Customer App — Android APK & Web (:3001)
-├── gugugaga shipper/     # Flutter Shipper App — Android APK & Web (:3002)
-├── design-system/        # UI/UX design tokens (MASTER.md)
+├── Admin/                # Trang quản trị React 19 + Vite 7 (:5173)
+├── AI_Service/           # Dịch vụ AI Flask + PyTorch MobileNetV2 nhận diện 30 món (:8000)
+├── Backend/              # REST API Node.js + Express + Firebase Firestore (:5000)
+├── gugugaga/             # App Khách hàng Flutter — Android APK & Web (:3001)
+├── gugugaga shipper/     # App Tài xế Flutter — Android APK & Web (:3002)
+├── design-system/        # Bộ token thiết kế UI/UX (MASTER.md)
 ├── docs/
 │   ├── guides/           # Hướng dẫn chạy & tài khoản demo (TAI_KHOAN_DEMO.md, HUONG_DAN.md)
-│   ├── management/       # Project Charter, WBS
-│   ├── specs/            # SPEC, mô tả chức năng giao diện, thông số AI
+│   ├── management/       # Điều lệ dự án, WBS
+│   ├── specs/            # Đặc tả kỹ thuật, mô tả giao diện, thông số AI
 │   └── word/             # Bản Word xuất từ tài liệu Markdown
-├── scripts/              # Script demo, tunnel watchdog & check_health.ps1
+├── scripts/              # Script chạy demo, watchdog tunnel & check_health.ps1
 ├── tools/                # Công cụ xuất Word & slide
 ├── tasks/                # Kế hoạch & checklist tác vụ
-├── start.sh              # Chạy toàn bộ hệ thống 1 lệnh (Linux)
-├── start.js / start.bat  # Chạy demo đa nền tảng / Windows
+├── start.sh              # Khởi động toàn bộ hệ thống bằng 1 lệnh (Linux)
+├── start.js / start.bat  # Khởi động demo đa nền tảng / Windows
 └── README.md
 ```
 
 ---
 
-## Features
+## Tính năng chính
 
-### 1. Customer App (`gugugaga/` — Android & Web)
-- Browse 30 Vietnamese dishes by category, search dishes, view combos, product details, and reviews.
-- Add products/combos to cart scoped by **branch** (5 Da Nang branches seeded for demo) and manage favorites.
-- Checkout with **Cash on Delivery (COD)** or **local EMVCo VietQR bank transfer** (`qr_flutter`, CRC16-CCITT, auto-polling payment status); test payment simulator supported when `PAYMENT_SIMULATOR=1`.
-- **Order Tracking (Google Maps-style):** live route polyline with white halo (Mapbox Driving → OSRM → Haversine estimate fallback), branch/shipper/customer markers, remaining distance (`km`/`m`) & ETA, 4-step order progress stepper, auto-refresh every 10s.
-- **AI Features:**
-  - **AI Dish Recognition:** pick/capture a food photo → Flask PyTorch MobileNetV2 classifies 30 Vietnamese dishes (with Gemini Vision fallback) and returns matching menu items.
-  - **AI Chatbot Assistant:** Gemini-powered food advisor with automatic multi-model fallback (`gemini-3.5-flash-lite` → `gemini-3.1-flash-lite` → `gemini-3-flash-preview` → `gemini-flash-lite-latest`), markdown responses, and add-to-cart suggestion cards.
-- Account management: registration, phone/password login, Google Sign-In (Android Firebase project `guga-27d3f`), profile editing, order history, order cancellation (while `PENDING`), payment method switching, notifications, and reviews.
-- Runtime server switcher (`ServerGate`) for connecting a physical phone to a Cloudflare Quick Tunnel URL.
+### 1. App Khách hàng (`gugugaga/` — Android & Web)
+- Duyệt thực đơn **30 món ăn Việt Nam** theo danh mục, tìm kiếm món, xem combo, chi tiết món và đánh giá.
+- Giỏ hàng tách riêng theo **chi nhánh** (đã tạo sẵn 5 chi nhánh tại Đà Nẵng) và danh sách món yêu thích.
+- Thanh toán **Tiền mặt khi nhận hàng (COD)** hoặc **Chuyển khoản ngân hàng VietQR** tạo cục bộ bằng `qr_flutter` (chuẩn EMVCo + CRC16-CCITT, tự động kiểm tra trạng thái thanh toán); hỗ trợ cổng thẻ thử nghiệm khi bật `PAYMENT_SIMULATOR=1`.
+- **Theo dõi đơn hàng kiểu Google Maps:** vẽ tuyến đường thực tế có viền trắng nổi bật (ưu tiên Mapbox Driving → OSRM → ước lượng đường thẳng), marker chi nhánh / shipper / khách, hiển thị khoảng cách còn lại (`km`/`m`) và thời gian dự kiến (ETA), thanh tiến trình 4 bước, tự làm mới mỗi 10 giây.
+- **Tính năng AI:**
+  - **Nhận diện món ăn bằng ảnh:** chụp hoặc chọn ảnh món → AI Service PyTorch MobileNetV2 phân loại 30 món Việt (tự fallback sang Gemini Vision nếu dịch vụ local lỗi) và gợi ý món khớp thực đơn.
+  - **Trợ lý AI Chatbot:** tư vấn chọn món theo ngân sách/sở thích bằng Gemini với cơ chế tự chuyển model dự phòng (`gemini-3.5-flash-lite` → `gemini-3.1-flash-lite` → `gemini-3-flash-preview` → `gemini-flash-lite-latest`), hiển thị Markdown và thẻ thêm thẳng vào giỏ.
+- Quản lý tài khoản: đăng ký, đăng nhập SĐT/mật khẩu, đăng nhập Google (Android, Firebase `guga-27d3f`), chỉnh sửa hồ sơ, lịch sử đơn, hủy đơn (khi còn `PENDING`), đổi phương thức thanh toán, thông báo và đánh giá đơn hàng.
+- Hộp thoại **Địa chỉ server (`ServerGate`)**: đổi URL backend trực tiếp lúc chạy để điện thoại thật kết nối qua Cloudflare Quick Tunnel.
 
-### 2. Shipper App (`gugugaga shipper/` — Android & Web)
-- Branch-scoped order feed: shippers only see `ACCEPTED` unassigned orders belonging to their assigned branch (auto-refresh every 10s).
-- Accept orders, view delivery route & distance/ETA (`flutter_map` + Mapbox/OSRM), compass heading, and push live GPS updates (`POST /api/shipper/location`).
-- **Indoor Demo GPS Simulation:** built-in *"Mô phỏng di chuyển (Demo trong phòng)"* button steps smoothly along the delivery route every 2s so customer tracking animates live during classroom presentations.
-- **AI Receipt Scan:** capture receipt/transfer screenshot (`POST /api/ai/scan-receipt`) to cross-check order ID, amount, and payment status via Gemini Vision.
-- Mark orders delivered/cancelled and manage/hide delivery history.
+### 2. App Tài xế / Shipper (`gugugaga shipper/` — Android & Web)
+- Nhận đơn **đúng theo chi nhánh phụ trách**: chỉ hiện các đơn `ACCEPTED` chưa có tài xế của chi nhánh đó (tự làm mới mỗi 10 giây).
+- Xem lộ trình, khoảng cách/ETA trên bản đồ (`flutter_map` + Mapbox/OSRM), la bàn hướng đi và đẩy tọa độ GPS trực tiếp lên server (`POST /api/shipper/location`).
+- **Mô phỏng di chuyển GPS (demo trong phòng học):** nút *"Mô phỏng di chuyển (Demo trong phòng)"* tự bước dọc tuyến đường mỗi 2 giây để minh họa icon shipper chạy và số km giảm theo thời gian thực trên app Khách.
+- **Quét biên lai đối soát bằng AI:** chụp biên lai/ảnh chuyển khoản (`POST /api/ai/scan-receipt`) để kiểm tra mã đơn, số tiền và trạng thái thanh toán qua Gemini Vision.
+- Cập nhật trạng thái giao hàng (`DELIVERED`/`CANCELLED`) và quản lý/ẩn lịch sử giao hàng.
 
-### 3. Admin Panel (`Admin/` — Web)
-- Dashboard KPIs (total users, orders, products, revenue by day/week/month/year) with 10s auto-refresh.
-- **Order Management:** status filter tabs, unpaid online order guard (`HTTP 409`), direct **Xác nhận** and **Gán tài xế** actions, 10s live auto-refresh + manual refresh button.
-- Full CRUD for **Products**, **Combos**, **Categories**, **Drivers** (with customer review viewer), **Branches** (interactive Mapbox coordinate picker defaulting to Da Nang), and **Users** (synced with real branches API).
-- Light/Dark mode toggle, accessible keyboard focus rings, reduced-motion support, and local browser settings persistence.
+### 3. Trang quản trị Admin (`Admin/` — Web)
+- Dashboard KPI tổng quan (số người dùng, đơn hàng, món ăn, doanh thu theo ngày/tuần/tháng/năm), tự động cập nhật mỗi 10 giây.
+- **Quản lý đơn hàng:** lọc theo tab trạng thái, chặn xác nhận đơn online chưa thanh toán (`HTTP 409`), nút **Xác nhận** và **Gán tài xế** trực tiếp, tự làm mới mỗi 10 giây kèm nút làm mới tay.
+- Đầy đủ CRUD cho **Món ăn**, **Combo**, **Danh mục**, **Tài xế** (kèm xem đánh giá khách hàng), **Chi nhánh** (chọn tọa độ bản đồ Mapbox mặc định ở Đà Nẵng) và **Người dùng** (đồng bộ danh sách chi nhánh thật).
+- Hỗ trợ giao diện Sáng/Tối, viền focus bàn phím (WCAG AA), tôn trọng `prefers-reduced-motion`, lưu cài đặt giao diện trên trình duyệt (`localStorage`).
 
-### 4. AI Service (`AI_Service/`)
-- Custom PyTorch **MobileNetV2** classifier trained on 30 Vietnamese food classes (`GET /health`, `POST /predict`).
-- Dataset audit (`audit_dataset.py`) and clean test-split evaluation (`evaluate.py` → `models/eval_report.json`).
-
----
-
-## Architecture
-
-```
- Flutter Customer App ─┐                       ┌─ Firebase Firestore / Emulator
- Flutter Shipper App  ─┼─► Backend (Express) ──┼─ Cloudinary (images)
- Admin Web (React)    ─┘        │              ├─ VietQR / Casso (payments)
-                                │              └─ Gemini API (chat, OCR, fallback vision)
-                                └─► AI Service (Flask + PyTorch MobileNetV2)
-```
+### 4. Dịch vụ AI (`AI_Service/`)
+- Mô hình PyTorch **MobileNetV2** tự huấn luyện trên 30 lớp món ăn Việt Nam (`GET /health`, `POST /predict`).
+- Bộ script kiểm tra dataset (`audit_dataset.py`) và đánh giá trên tập test sạch (`evaluate.py` → `models/eval_report.json`).
 
 ---
 
-## Technology Stack
+## Kiến trúc hệ thống
 
-### Frontend Libraries
+```text
+ App Khách hàng (Flutter) ─┐                        ┌─ Firebase Firestore / Emulator
+ App Tài xế (Flutter)     ─┼─► Backend (Express) ───┼─ Cloudinary (lưu trữ ảnh)
+ Admin Web (React)        ─┘         │              ├─ VietQR / Casso (thanh toán)
+                                     │              └─ Gemini API (chat, OCR, fallback vision)
+                                     └─► AI Service (Flask + PyTorch MobileNetV2)
+```
 
-**Customer & Shipper Apps (Flutter 3.50.4 / Dart 3.14.4)**
-- `provider` (state management — Customer app)
-- `http` (REST API client)
-- `flutter_map` & `latlong2` (interactive maps & polylines, Mapbox/OpenStreetMap)
-- `geolocator` & `flutter_compass` (GPS tracking & heading)
-- `image_picker` (camera/gallery for AI recognition & receipt scan)
-- `qr_flutter` (local EMVCo VietQR generation)
-- `flutter_markdown` (AI chat rendering)
-- `firebase_core`, `firebase_auth`, `google_sign_in` (Customer Google Sign-In)
-- `flutter_dotenv` & `shared_preferences` (runtime config & session persistence)
+---
 
-**Admin Web (`Admin/` — React 19 + Vite 7)**
+## Công nghệ sử dụng
+
+### Frontend
+**App Khách hàng & App Tài xế (Flutter 3.50.4 / Dart 3.14.4)**
+- `provider` (quản lý state — app Khách hàng)
+- `http` (gọi REST API)
+- `flutter_map`, `latlong2` (bản đồ & vẽ tuyến đường Mapbox / OpenStreetMap)
+- `geolocator`, `flutter_compass` (GPS & la bàn)
+- `image_picker` (chụp/chọn ảnh cho AI nhận diện & quét biên lai)
+- `qr_flutter` (tạo mã VietQR cục bộ)
+- `flutter_markdown` (hiển thị phản hồi Markdown từ AI)
+- `firebase_core`, `firebase_auth`, `google_sign_in` (đăng nhập Google trên Android)
+- `flutter_dotenv`, `shared_preferences` (cấu hình môi trường & lưu phiên)
+
+**Trang quản trị Admin (`Admin/` — React 19 + Vite 7)**
 - `react`, `react-router-dom`, `zustand`, `@tanstack/react-query`, `axios`
-- `tailwindcss`, `@radix-ui/*` (accessible dialogs, tabs, dropdowns, avatars)
-- `lucide-react` (vector icons), `react-hot-toast` (notifications)
-- `react-map-gl` & `mapbox-gl` (branch coordinate picker)
+- `tailwindcss`, `@radix-ui/*` (dialog, tabs, dropdown, avatar chuẩn truy cập)
+- `lucide-react` (icon vector), `react-hot-toast` (thông báo)
+- `react-map-gl`, `mapbox-gl` (bản đồ chọn tọa độ chi nhánh)
 
-### Backend Libraries (`Backend/` — Node.js 20+ / Express 4)
+### Backend (`Backend/` — Node.js 20+ / Express 4)
 - `express`, `cors`, `cookie-parser`, `dotenv`
 - `firebase-admin` (Cloud Firestore & Emulator)
-- `jsonwebtoken`, `bcryptjs` / `bcrypt` (JWT 3-role auth: Customer, Driver, Admin)
-- `multer` & `cloudinary` (image upload & cloud media storage)
-- `axios` & `form-data` (AI Service proxy & external APIs)
-- `@google/generative-ai` (Gemini Vision & receipt OCR)
+- `jsonwebtoken`, `bcryptjs` / `bcrypt` (xác thực JWT 3 vai trò: Khách hàng, Tài xế, Admin)
+- `multer`, `cloudinary` (upload & lưu trữ ảnh)
+- `axios`, `form-data` (gọi AI Service & API ngoài)
+- `@google/generative-ai` (Gemini Vision & quét biên lai)
 
 ### AI Service (`AI_Service/` — Python 3.12+)
-- `flask`, `torch`, `torchvision` (MobileNetV2, CUDA supported), `pillow`, `numpy`
+- `flask`, `torch`, `torchvision` (MobileNetV2, hỗ trợ CUDA), `pillow`, `numpy`
 
 ---
 
-## Testing Instructions
+## Hướng dẫn kiểm thử (Testing Instructions)
 
-### 1. Quick Web Testing (Desktop Browser)
-Run `./start.sh` from the project root and open:
+### 1. Chạy thử trên trình duyệt web (máy tính)
+Chạy `./start.sh` tại thư mục gốc rồi mở 3 đường dẫn:
 - **Admin Dashboard:** `http://localhost:5173`
-- **Customer App (Web):** `http://localhost:3001`
-- **Shipper App (Web):** `http://localhost:3002`
+- **App Khách hàng (Web):** `http://localhost:3001`
+- **App Tài xế (Web):** `http://localhost:3002`
 
-### 2. For Android Users (Physical Phone Demo APK)
-> Note: This project uses **Flutter** (not React Native / Expo Go), so testing on Android uses standalone **`.apk`** files rather than an Expo Go QR code.
+### 2. Dành cho điện thoại Android (file APK demo)
+> Lưu ý: Dự án sử dụng **Flutter** (không phải React Native / Expo Go) nên không dùng mã QR Expo Go mà cài trực tiếp file **`.apk`**.
 
-1. Locate or build the release APKs (generated locally, ignored by Git):
-   - **Customer:** `gugugaga/build/app/outputs/flutter-apk/app-release.apk`
-   - **Shipper:** `gugugaga shipper/build/app/outputs/flutter-apk/app-release.apk`
-   - Prebuilt beta releases (upstream): [v1.1.0-beta Releases](https://github.com/MinhELY1402/GuGuGaGa-F-B/releases/tag/v1.1.0-beta)
-2. Copy the `.apk` files to your Android phone (Android 7.0+ / API 24+) and install (*enable "Install unknown apps"* if prompted).
-3. On your computer, expose the local backend over HTTPS via Cloudflare Quick Tunnel:
+1. Lấy hoặc tự build 2 file APK release (được bỏ qua trong Git để tránh phình repo):
+   - **Khách hàng:** `gugugaga/build/app/outputs/flutter-apk/app-release.apk`
+   - **Tài xế:** `gugugaga shipper/build/app/outputs/flutter-apk/app-release.apk`
+2. Chép 2 file `.apk` vào điện thoại Android (Android 7.0+ / API 24+) và bấm cài *(bật **Cho phép cài đặt từ nguồn không xác định** nếu máy hỏi)*.
+3. Trên máy tính, bật server kèm link HTTPS công khai qua Cloudflare Quick Tunnel:
    ```bash
    ./start.sh --tunnel
    ```
-   Copy the printed URL (e.g., `https://xxxx.trycloudflare.com`).
-4. Open the app on your phone: the **Địa chỉ server** (`ServerGate`) dialog opens automatically if the default emulator URL (`10.0.2.2:5000`) is unreachable. Paste the HTTPS tunnel URL and tap **Lưu**.
-   - To change the URL later, **long-press `"GuGuGaGa"`** on the Login screen (or tap the server settings button).
+   Copy đường dẫn HTTPS in ra trên terminal (ví dụ: `https://xxxx.trycloudflare.com`).
+4. Mở app trên điện thoại — do địa chỉ mặc định là `10.0.2.2:5000` (máy ảo), hộp thoại **Địa chỉ server** (`ServerGate`) sẽ tự hiện. Dán đúng link `https://xxxx.trycloudflare.com` rồi bấm **Lưu**.
+   - Muốn đổi lại URL sau này: **nhấn giữ chữ `"GuGuGaGa"`** ở màn hình đăng nhập.
 
-### 3. For iOS Users
-- Building signed `.ipa` binaries requires macOS and Xcode (this development environment runs Linux, so no iOS binary or Expo Go QR is included).
-- On iOS devices, test via **Safari** using the Flutter Web builds served through a tunnel, or open `gugugaga/` / `gugugaga shipper/` in Xcode on a Mac and run `flutter build ios`.
+### 3. Dành cho thiết bị iOS
+- Môi trường phát triển hiện tại chạy trên Linux (không có macOS/Xcode) nên chưa xuất bản file `.ipa` hay mã QR Expo Go.
+- Trên iOS có thể kiểm thử qua **Safari** bằng bản Flutter Web chạy qua tunnel, hoặc mở thư mục `gugugaga/` và `gugugaga shipper/` bằng Xcode trên máy Mac rồi chạy `flutter build ios`.
 
-> **Note:** When using `./start.sh --tunnel` (Cloudflare Quick Tunnel), the `*.trycloudflare.com` URL changes each time the tunnel restarts. If the server was just started, wait a few seconds for the Firestore Emulator and Backend `/health` check to return `200`. For a persistent HTTPS URL, see [Tailscale Funnel](#tailscale-funnel-optional-fixed-https-url) below.
+> **Lưu ý:** Đường dẫn Cloudflare Quick Tunnel (`*.trycloudflare.com`) sẽ thay đổi mỗi lần khởi động lại tunnel. Nếu server vừa bật, vui lòng chờ vài giây để Firestore Emulator và Backend `/health` phản hồi `200`. Muốn dùng URL HTTPS cố định, xem mục [Tailscale Funnel](#tailscale-funnel-tùy-chọn-link-https-cố-định).
 
 ---
 
-## Backend & Frontend Setup
+## Cài đặt Backend & Biến môi trường
 
-### Environment Variables
+> **Bảo mật:** Tuyệt đối **không commit** file `.env` và `Backend/serviceAccountKey.json`. Mọi khóa bí mật chỉ đặt ở `Backend/.env`.
 
-> **Security:** Never commit `.env` files or `Backend/serviceAccountKey.json`. Place secret keys **only** in `Backend/.env`.
-
-#### `Backend/.env` (copy from `Backend/.env.example`)
-- `PORT` (default `5000`)
+### `Backend/.env` (sao chép từ `Backend/.env.example`)
+- `PORT` (mặc định `5000`)
 - `NODE_ENV` (`development` / `production`)
 - `JWT_SECRET`
-- `FIREBASE_SERVICE_ACCOUNT_PATH` (e.g., `./serviceAccountKey.json` — required only for real Firestore; not needed with Firestore Emulator)
-- `FIREBASE_AUTH_PROJECT_ID` (e.g., `guga-27d3f`)
-- `CLOUD_NAME`, `CLOUD_KEY`, `CLOUD_SECRET` (Cloudinary media uploads)
+- `FIREBASE_SERVICE_ACCOUNT_PATH` (ví dụ `./serviceAccountKey.json` — chỉ cần khi dùng Firestore thật; chạy Emulator thì không cần)
+- `FIREBASE_AUTH_PROJECT_ID` (ví dụ `guga-27d3f`)
+- `CLOUD_NAME`, `CLOUD_KEY`, `CLOUD_SECRET` (Cloudinary)
 - `API_KEY` (OpenCage Geocoding API)
-- `GEMINI_API_KEY`, `GEMINI_CHAT_MODEL`, `GEMINI_VISION_MODEL` (Google Gemini AI; default `gemini-3.5-flash-lite`)
-- `AI_SERVICE_URL` (e.g., `http://127.0.0.1:8000` for local PyTorch classifier)
-- `BANK_ID`, `BANK_ACCOUNT_NO`, `BANK_ACCOUNT_NAME` (VietQR bank info)
-- `CASSO_API_KEY`, `CASSO_SECURE_TOKEN` (optional — automatic bank transfer reconciliation)
-- `MOMO_PARTNER_CODE`, `MOMO_ACCESS_KEY`, `MOMO_SECRET_KEY` (optional — MoMo sandbox)
-- `PAYMENT_SIMULATOR` (`1` enables demo payment simulation, `0` disables for production)
+- `GEMINI_API_KEY`, `GEMINI_CHAT_MODEL`, `GEMINI_VISION_MODEL` (Google Gemini AI; mặc định `gemini-3.5-flash-lite`)
+- `AI_SERVICE_URL` (ví dụ `http://127.0.0.1:8000`)
+- `BANK_ID`, `BANK_ACCOUNT_NO`, `BANK_ACCOUNT_NAME` (thông tin ngân hàng VietQR)
+- `CASSO_API_KEY`, `CASSO_SECURE_TOKEN` *(tùy chọn — tự động đối soát chuyển khoản)*
+- `MOMO_PARTNER_CODE`, `MOMO_ACCESS_KEY`, `MOMO_SECRET_KEY` *(tùy chọn — MoMo sandbox)*
+- `PAYMENT_SIMULATOR` (`1` = bật thanh toán mô phỏng khi demo; `0` = tắt khi chạy thật)
 - `AUTO_ACCEPT_DEMO`, `ORDER_PAY_TIMEOUT_MIN`
 
-#### `Admin/.env`
-- `VITE_API_URL` (default `http://localhost:5000/api`)
-- `VITE_MAPBOX_TOKEN` (public `pk.*` Mapbox token for branch coordinate picker)
+### `Admin/.env`
+- `VITE_API_URL` (mặc định `http://localhost:5000/api`)
+- `VITE_MAPBOX_TOKEN` (token công khai `pk.*` của Mapbox)
 
-#### `gugugaga/.env` and `gugugaga shipper/.env`
-- `BASE_URL` (emulator: `http://10.0.2.2:5000/api`; physical device on same LAN: `http://<YOUR_IPV4>:5000/api`; or paste tunnel URL in `ServerGate` at runtime)
-- `MAPBOX_ACCESS_TOKEN` (public `pk.*` token only; leave empty to fall back to OpenStreetMap tiles)
+### `gugugaga/.env` và `gugugaga shipper/.env`
+- `BASE_URL` (máy ảo Android: `http://10.0.2.2:5000/api`; điện thoại cùng Wi-Fi: `http://<IPv4>:5000/api`; hoặc dán link tunnel trực tiếp trong `ServerGate`)
+- `MAPBOX_ACCESS_TOKEN` (chỉ đặt token công khai `pk.*`; để trống sẽ tự dùng bản đồ OpenStreetMap miễn phí)
 
-> **Note:** On a physical phone on the same Wi-Fi without `--tunnel`, use your computer's **IPv4 address** instead of `localhost` (find it via `ip a` on Linux/macOS or `ipconfig` on Windows), e.g., `http://192.168.1.56:5000/api`.
+> **Mẹo địa chỉ IP local:** Nếu chạy backend nội bộ cùng mạng Wi-Fi (không dùng `--tunnel`), thay `localhost` bằng địa chỉ **IPv4** của máy tính (xem bằng `ip a` trên Linux/macOS hoặc `ipconfig` trên Windows), ví dụ `http://192.168.1.56:5000/api`.
 
 ---
 
-## Starting the Project
+## Cách khởi động dự án
 
-### Option A: One-Command Launcher (Recommended — Linux)
+### Cách A: Chạy trọn bộ bằng 1 lệnh (Khuyến nghị — Linux)
 ```bash
-./start.sh             # Start AI Service, Firestore Emulator, Backend, Admin & both Flutter Web apps (fast release + gzip)
-./start.sh --tunnel    # Same as above + Cloudflare Quick Tunnel HTTPS link for physical phones
-./start.sh --rebuild   # Rebuild Admin + both Flutter Web release bundles before starting
-./start.sh --real-db   # Connect Backend to real Firestore (requires Backend/serviceAccountKey.json)
-./start.sh --dev       # Hot-reload dev mode (vite + flutter run)
+./start.sh             # Bật AI Service, Firestore Emulator, Backend, Admin & 2 app Flutter Web (bản release + gzip)
+./start.sh --tunnel    # Như trên + tạo link HTTPS Cloudflare Quick Tunnel cho điện thoại
+./start.sh --rebuild   # Build lại Admin & 2 bản Flutter Web trước khi chạy
+./start.sh --real-db   # Kết nối Firestore thật (cần Backend/serviceAccountKey.json)
+./start.sh --dev       # Chế độ dev hot-reload (vite + flutter run)
 ```
-Press `Ctrl+C` to stop cleanly and automatically export Firestore Emulator data to `.data/firestore/`.
+Nhấn **`Ctrl+C`** để tắt sạch các dịch vụ và tự động lưu dữ liệu Firestore Emulator vào `.data/firestore/`.
 
-### Option B: Manual Per-Service Setup
+### Cách B: Khởi động thủ công từng dịch vụ
 
-#### Starting the Backend
+#### 1. Backend (cổng `5000`)
 ```bash
 cd Backend
 cp .env.example .env
 npm install
-npm run seed          # optional: seed demo data into Firestore
-npm run dev           # http://localhost:5000
+npm run seed          # (tùy chọn) nạp dữ liệu mẫu vào Firestore
+npm run dev
 ```
 
-#### Starting the AI Service
+#### 2. AI Service (cổng `8000`)
 ```bash
 cd AI_Service
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
-python app.py         # http://localhost:8000 (falls back to ImageNet if models/food_classifier.pth is absent)
+python app.py         # tự fallback ImageNet nếu chưa có models/food_classifier.pth
 ```
 
-#### Starting the Admin Web Dashboard
+#### 3. Admin Web (cổng `5173`)
 ```bash
 cd Admin
 npm install
-npm run dev           # http://localhost:5173
+npm run dev
 ```
 
-#### Starting the Flutter Frontends
+#### 4. Hai app Flutter (`gugugaga` & `gugugaga shipper`)
 ```bash
-cd gugugaga           # or "gugugaga shipper"
+cd gugugaga           # hoặc "gugugaga shipper"
 flutter pub get
-flutter run           # or: flutter build apk --release
+flutter run           # hoặc: flutter build apk --release
 ```
 
 ---
 
-## API Documentation (Postman / REST)
+## Tài liệu API (Postman / REST)
 
-There is no hosted Postman public URL published yet. To explore the API in **Postman**, create an environment variable:
-- `baseUrl` = `http://localhost:5000/api` (or your `https://xxxx.trycloudflare.com/api` tunnel URL)
-- `token` = JWT returned from the login endpoints (sent as header `Authorization: Bearer {{token}}`)
+Hiện chưa xuất bản đường dẫn Postman công khai. Khi kiểm thử bằng **Postman**, tạo biến môi trường:
+- `baseUrl` = `http://localhost:5000/api` *(hoặc `https://xxxx.trycloudflare.com/api` khi dùng tunnel)*
+- `token` = JWT trả về sau khi đăng nhập (gửi kèm header `Authorization: Bearer {{token}}`)
 
-| Group | Method & Path | Auth | Description |
+| Nhóm | Method & Endpoint | Xác thực | Mô tả |
 |---|---|---|---|
-| **Health** | `GET /health` | Public | Backend health check |
-| **Public** | `GET /branches`, `GET /products`, `GET /combos`, `GET /categories` | Public | Catalog & Da Nang branches |
-| **User Auth** | `POST /user/auth/sign-in`, `sign-up`, `google`, `GET /me`, `PUT /profile` | Public / User JWT | Customer auth & profile |
-| **Cart** | `GET /user/carts`, `POST /user/carts/add` | User JWT | Branch-scoped shopping cart |
-| **Orders** | `POST /user/orders/create`, `GET /user/orders`, `GET /user/orders/:id`, `POST /user/orders/:id/cancel` | User JWT | Create, list, track, cancel orders |
-| **Payment** | `GET /user/orders/payment-config`, `GET /user/orders/:id/check-payment`, `PATCH /user/orders/:id/payment-method` | User JWT | VietQR config, polling & payment switch |
-| **Reviews & Notifs** | `POST /user/orders/:id/reviews`, `GET /user/notifications` | User JWT | Order reviews & notifications |
-| **Shipper** | `POST /shipper/auth/login`, `GET /shipper/orders/available`, `POST /shipper/orders/:id/accept`, `PATCH /shipper/orders/:id/status`, `POST /shipper/location` | Driver JWT | Dispatch, delivery status & live GPS |
-| **Admin** | `POST /admin/auth/sign-in`, `GET /admin/dashboard`, CRUD `/admin/{orders,products,combos,categories,branches,drivers,users}`, `PATCH /admin/orders/:id/status` | Admin JWT | Full back-office management |
-| **AI** | `POST /api/ai/chat`, `POST /api/ai/recognize-food`, `POST /api/ai/scan-receipt` | Public | Chatbot, 30-dish photo recognition, receipt OCR |
+| **Health** | `GET /health` | Công khai | Kiểm tra trạng thái Backend |
+| **Public** | `GET /branches`, `GET /products`, `GET /combos`, `GET /categories` | Công khai | Thực đơn & 5 chi nhánh Đà Nẵng |
+| **User Auth** | `POST /user/auth/sign-in`, `sign-up`, `google`, `GET /me`, `PUT /profile` | Công khai / User JWT | Đăng nhập, đăng ký, hồ sơ khách hàng |
+| **Giỏ hàng** | `GET /user/carts`, `POST /user/carts/add` | User JWT | Giỏ hàng tách theo chi nhánh |
+| **Đơn hàng** | `POST /user/orders/create`, `GET /user/orders`, `GET /user/orders/:id`, `POST /user/orders/:id/cancel` | User JWT | Tạo, xem, theo dõi, hủy đơn |
+| **Thanh toán** | `GET /user/orders/payment-config`, `GET /user/orders/:id/check-payment`, `PATCH /user/orders/:id/payment-method` | User JWT | Cấu hình VietQR, kiểm tra & đổi phương thức |
+| **Đánh giá & TB** | `POST /user/orders/:id/reviews`, `GET /user/notifications` | User JWT | Đánh giá đơn & thông báo |
+| **Shipper** | `POST /shipper/auth/login`, `GET /shipper/orders/available`, `POST /shipper/orders/:id/accept`, `PATCH /shipper/orders/:id/status`, `POST /shipper/location` | Driver JWT | Nhận đơn, cập nhật giao hàng & GPS |
+| **Admin** | `POST /admin/auth/sign-in`, `GET /admin/dashboard`, CRUD `/admin/{orders,products,combos,categories,branches,drivers,users}`, `PATCH /admin/orders/:id/status` | Admin JWT | Quản trị toàn hệ thống |
+| **AI** | `POST /api/ai/chat`, `POST /api/ai/recognize-food`, `POST /api/ai/scan-receipt` | Công khai | Chatbot, nhận diện 30 món, quét biên lai |
 
 ---
 
-## User Manual
+## Hướng dẫn sử dụng (User Manual)
 
-### 1. Backend & Database Setup
-- **Emulator mode (default via `./start.sh`):** Requires Node 20+ and JDK 21+. No Firebase service account needed; data persists locally under `.data/firestore/`.
-- **Real Firestore mode (`./start.sh --real-db`):** Place your Firebase Admin SDK JSON at `Backend/serviceAccountKey.json` and set `FIREBASE_SERVICE_ACCOUNT_PATH=./serviceAccountKey.json` in `Backend/.env`.
-- Run `npm run seed` inside `Backend/` to reset and seed 30 dishes, 5 Da Nang branches, 5 customers, 8 drivers, and 1 admin account.
+### 1. Thiết lập Backend & cơ sở dữ liệu
+- **Chế độ Emulator (mặc định với `./start.sh`):** chỉ cần Node.js 20+ và JDK 21+, không cần file service account; dữ liệu được lưu tại `.data/firestore/`.
+- **Chế độ Firestore thật (`./start.sh --real-db`):** tải file khóa Admin SDK từ Firebase Console đặt vào `Backend/serviceAccountKey.json` và khai báo `FIREBASE_SERVICE_ACCOUNT_PATH=./serviceAccountKey.json` trong `Backend/.env`.
+- Chạy `npm run seed` trong `Backend/` để nạp lại 30 món ăn, 5 chi nhánh Đà Nẵng, 5 khách hàng, 8 tài xế và 1 admin mẫu.
 
-### 2. Frontend Demo Accounts & Workflow
-Full list of accounts, phone numbers, branch assignments, and branch addresses is documented in **[docs/guides/TAI_KHOAN_DEMO.md](docs/guides/TAI_KHOAN_DEMO.md)**.
+### 2. Tài khoản demo & luồng vận hành Frontend
+Danh sách đầy đủ tài khoản, số điện thoại, chi nhánh phụ trách và tọa độ xem tại **[docs/guides/TAI_KHOAN_DEMO.md](docs/guides/TAI_KHOAN_DEMO.md)**.
 
-| Role | Entry | Demo Phone | Password |
+| Vai trò | Đường dẫn | SĐT mẫu | Mật khẩu |
 |---|---|---|---|
 | **Admin** | `http://localhost:5173` | `0900000000` | `123456` |
-| **Customer** | `http://localhost:3001` / Customer APK | `0912345671` – `0912345675` | `123456` |
-| **Shipper** | `http://localhost:3002` / Shipper APK | `0911111111` – `0911111118` | `123456` |
+| **Khách hàng** | `http://localhost:3001` / APK Khách | `0912345671` – `0912345675` | `123456` |
+| **Tài xế (Shipper)** | `http://localhost:3002` / APK Tài xế | `0911111111` – `0911111118` | `123456` |
 
-**Standard End-to-End Demo Flow:**
-1. **Customer** picks a Da Nang branch (e.g., *Chi nhánh Hải Châu*), adds a dish (or uses **AI nhận diện món** / **Trợ lý AI**), checks out with `COD` or `VietQR`.
-2. **Admin** (`http://localhost:5173/orders`, auto-refreshes every 10s) clicks **Xác nhận** (unpaid online orders are blocked with `HTTP 409` until paid).
-3. **Shipper** assigned to the same branch (e.g., `0911111115` for *Hải Châu*) sees the order, accepts it, and optionally taps **Mô phỏng di chuyển (Demo trong phòng)** to animate GPS along the route.
-4. **Customer** opens **Đơn hàng → Theo dõi đơn** to see the Google Maps-style polyline, live moving shipper pin, remaining km, and ETA.
-5. **Shipper** marks the order **Đã giao**; **Admin** KPIs update automatically within 10s.
+**Kịch bản demo khép kín (End-to-End):**
+1. **Khách hàng** chọn 1 chi nhánh Đà Nẵng (ví dụ *Chi nhánh Hải Châu*), thêm món (hoặc dùng **AI nhận diện món** / **Trợ lý AI**) và đặt đơn bằng `COD` hoặc `VietQR`.
+2. **Admin** (`http://localhost:5173/orders`, tự làm mới 10 giây) bấm **Xác nhận** *(đơn online chưa thanh toán sẽ bị chặn `HTTP 409`)*.
+3. **Tài xế** cùng chi nhánh (ví dụ `0911111115` ở *Hải Châu*) nhận đơn và bấm **Mô phỏng di chuyển (Demo trong phòng)** nếu demo trong lớp học.
+4. **Khách hàng** mở **Đơn hàng → Theo dõi đơn** để xem tuyến đường kiểu Google Maps, icon shipper di chuyển, số km còn lại và ETA.
+5. **Tài xế** bấm hoàn tất giao hàng; KPI trên **Admin Dashboard** tự động cập nhật trong vòng 10 giây.
 
-**Test Payment Card (Simulator — when `PAYMENT_SIMULATOR=1`):**
-- Approved: `4111 1111 1111 1111` · Expiry `12/30` · CVV `123` · OTP `123456`
-- Declined: `4000 0000 0000 0002`
+**Thẻ test mô phỏng (chỉ hoạt động khi `PAYMENT_SIMULATOR=1`):**
+- Thẻ thành công: `4111 1111 1111 1111` · Hạn `12/30` · CVV `123` · OTP `123456`
+- Thẻ bị từ chối: `4000 0000 0000 0002`
 
-**Google Sign-In (Android):** Uses Firebase project `guga-27d3f`. When signing an APK with a different machine's debug or release keystore, add that keystore's **SHA-1** fingerprint under Firebase Console → Project settings → `com.example.GuGuGaGa`.
+**Đăng nhập Google (Android):** Dùng project Firebase `guga-27d3f`. Khi build/ký APK trên máy mới, cần thêm mã **SHA-1** của keystore đó vào Firebase Console → Project settings → app `com.example.GuGuGaGa`.
 
 ---
 
-## Testing & CI
+## Kiểm thử & CI
 
 ```bash
-cd Backend && npm test                                     # 81 unit & API tests
-cd Admin && npm run lint && npm run build                  # ESLint + Vite production build
-cd gugugaga && flutter analyze && flutter test             # 11 widget/unit tests
+cd Backend && npm test                                     # 81 test đơn vị & API
+cd Admin && npm run lint && npm run build                  # ESLint + build production Vite
+cd gugugaga && flutter analyze && flutter test             # 11 widget/unit test
 cd "gugugaga shipper" && flutter analyze && flutter test   # 1 widget test
 ```
 
-GitHub Actions ([.github/workflows/ci.yml](.github/workflows/ci.yml)) checks Backend, Admin, and both Flutter apps on PRs to `develop`/`main`.
+GitHub Actions ([.github/workflows/ci.yml](.github/workflows/ci.yml)) tự động kiểm tra Backend, Admin và 2 app Flutter cho mọi PR vào `develop`/`main`.
 
 ---
 
-## Tailscale Funnel (Optional Fixed HTTPS URL)
+## Tailscale Funnel (tùy chọn link HTTPS cố định)
 
-For a fixed `https://<machine>.<tailnet>.ts.net` URL instead of ephemeral Cloudflare Quick Tunnel links:
-1. Install and sign in to Tailscale: `sudo systemctl enable --now tailscaled && sudo tailscale up`
-2. Enable Funnel in Tailscale admin console and run `sudo tailscale set --operator=$USER`
-3. Install services: `bash scripts/install-demo-services.sh`
-4. Read the public URL from `.demo-data/current-url.txt` and verify `<url>/health`.
+Nếu muốn dùng link HTTPS cố định dạng `https://<máy>.<tailnet>.ts.net` thay cho Cloudflare Quick Tunnel:
+1. Cài và đăng nhập Tailscale: `sudo systemctl enable --now tailscaled && sudo tailscale up`
+2. Bật Funnel trong trang quản trị Tailscale và chạy `sudo tailscale set --operator=$USER`
+3. Cài service: `bash scripts/install-demo-services.sh`
+4. Xem đường dẫn công khai tại `.demo-data/current-url.txt` và kiểm tra `<link>/health`.
 
 ---
 
-## Project Management Documentation
+## Tài liệu dự án
 
 | Tài liệu | Nội dung |
 |---|---|

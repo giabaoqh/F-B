@@ -2,7 +2,7 @@
 
 **GuGuGaGa** là hệ thống đặt món ăn, điều phối giao hàng và quản trị F&B đa nền tảng, xây dựng bằng **Flutter** (app Khách hàng & app Tài xế trên Android/Web), **React + Vite** (trang quản trị Admin Web), **Node.js + Express + Firebase Firestore** (REST API backend), và **Flask + PyTorch MobileNetV2 + Gemini AI** (nhận diện món ăn, quét biên lai, trợ lý AI).
 
-> Đồ án môn **Quản trị Dự án Phần mềm** (VKU) — GVHD: TS. Nguyễn Thanh Tuấn.
+> Đồ án môn **Phát triển ứng dụng di động đa nền tảng** (VKU) — GVHD: ThS. Ngô Lê Quân.
 
 | Thành viên | GitHub | Vai trò |
 |---|---|---|

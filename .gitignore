@@ -28,3 +28,10 @@ Backend/serviceAccountKey.json
 /AI_Service/models/eval_report.json
 /AI_Service/models/audit_report.json
 /AI_Service/models/audit_report_raw.json
+
+# Mobile binaries & release signing keys
+*.apk
+*.aab
+*.jks
+*.keystore
+key.properties
